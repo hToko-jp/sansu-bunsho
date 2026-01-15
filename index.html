@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>さんすう もんだいプリント</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ヘッダー（印刷時は非表示） -->
+    <header class="main-header no-print">
+        <div class="header-content">
+            <h1>さんすう もんだいプリント</h1>
+            <p>１年生むけの ぶんしょうもんだいを つくります</p>
+            <div class="header-buttons">
+                <button id="openModalBtn" class="btn primary">🎲 もんだいを つくる</button>
+                <button id="printBtn" class="btn secondary">🖨️ いんさつする</button>
+                <button id="pdfBtn" class="btn secondary">📄 PDFで保存</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 設定モーダル（印刷時は非表示） -->
+    <div id="settingsModal" class="modal no-print">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>もんだいの せってい</h2>
+            <div class="settings">
+                <div class="setting-group">
+                    <label>もんだいの しゅるい：</label>
+                    <select id="problemType">
+                        <option value="mixed">まぜる（たしざん＋ひきざん）</option>
+                        <option value="addition">たしざん だけ</option>
+                        <option value="subtraction">ひきざん だけ</option>
+                    </select>
+                </div>
+                <div class="setting-group">
+                    <label>すうじの はんい：</label>
+                    <select id="numberRange">
+                        <option value="10">1 〜 10</option>
+                        <option value="20" selected>1 〜 20</option>
+                        <option value="50">1 〜 50</option>
+                        <option value="100">1 〜 100</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="generateBtn" class="btn primary">🎲 つくる！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF/印刷用コンテンツのまとめ -->
+    <div id="printableContent">
+        <!-- プリントプレビュー -->
+        <div class="print-area" id="printArea">
+            <div class="print-header">
+                <h2>さんすう もんだいプリント</h2>
+                <div class="student-info">
+                    <span>なまえ：＿＿＿＿＿＿＿＿</span>
+                    <span>ひづけ：＿＿月＿＿日</span>
+                </div>
+            </div>
+
+            <div class="problems" id="problemsContainer">
+                <!-- 問題がここに生成される -->
+                <p class="placeholder">「もんだいを つくる」ボタンを おしてね！</p>
+            </div>
+        </div>
+
+        <!-- こたえ（いんさつする ときだけ みえます） -->
+        <div class="print-area answer-sheet" id="answerSheet">
+            <div class="print-header">
+                <h2>📝 こたえ 📝</h2>
+            </div>
+            <div class="answers" id="answersContainer">
+                <!-- 解答がここに生成される -->
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
